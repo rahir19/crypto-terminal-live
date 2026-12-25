@@ -257,8 +257,9 @@ app.index_string = '''
             .login-box { z-index: 5; max-width: 600px; text-align: left; padding: 40px; }
             .login-title { font-size: 3.5rem; font-weight: 800; color: #fff; margin-bottom: 20px; line-height: 1.1; }
             .login-desc { color: #a0aab8; font-size: 1.1rem; margin-bottom: 40px; line-height: 1.6; }
-            .login-input { width: 100%; padding: 15px; margin-bottom: 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white; font-family: 'Inter', sans-serif; outline: none; transition: 0.3s; font-size: 1rem; display: block; }
-            .login-input:focus { border-color: #00E5FF; box-shadow: 0 0 10px rgba(0, 229, 255, 0.2); }
+            .login-input { width: 100%; box-sizing: border-box; padding: 15px; margin-bottom: 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white; font-family: 'Inter', sans-serif; outline: none; transition: 0.3s; font-size: 1rem; line-height: 1.4; display: block; height: auto; }
+            .login-input input { width: 100%; background: transparent !important; border: none !important; color: white !important; font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 1.4; outline: none; box-shadow: none !important; padding: 0; margin: 0; height: auto; }
+            .login-input:focus, .login-input:focus-within { border-color: #00E5FF; box-shadow: 0 0 10px rgba(0, 229, 255, 0.2); }
             .login-btn-main { background: linear-gradient(90deg, #00E5FF, #0091EA); color: white; border: none; padding: 15px 40px; font-size: 1rem; font-weight: 700; border-radius: 30px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; text-transform: uppercase; letter-spacing: 1px; display: inline-block; margin-top: 10px; }
             .login-btn-main:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(0, 229, 255, 0.4); }
             .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; visibility: hidden; transition: 0.3s; }
@@ -605,4 +606,6 @@ def update_market_trending_news_dex(n, prev_clicks, next_clicks, current_page):
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 8080))
-    app.run(debug=False, host='0.0.0.0', port=port)
+    host = '0.0.0.0' if os.environ.get('PORT') else '127.0.0.1'
+    print(f"Open Crypto Master at: http://localhost:{port}")
+    app.run(debug=False, host=host, port=port)
